@@ -17,6 +17,7 @@ export class UserService {
   }
 
   async getUser(id: number) {
+    await this.exists(id);
     return this.prisma.user.findUnique({
       where: {
         id,
@@ -54,5 +55,15 @@ export class UserService {
     if (!(await this.getUser(id)))
       throw new NotFoundException(`O usuário ${id} não existe`);
     return this.prisma.user.delete({ where: { id } });
+  }
+
+  async exists(id: number) {
+    if (
+      !(await this.prisma.user.count({
+        where: { id },
+      }))
+    ) {
+      throw new NotFoundException(`o usuário ${id} não existe`);
+    }
   }
 }
