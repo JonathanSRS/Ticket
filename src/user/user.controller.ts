@@ -14,6 +14,7 @@ import { UpdateUserDto } from './dto/update-put-user.dto';
 import { UpdatePatchUserDto } from './dto/update-patch-user.dto';
 import { UserService } from './user.service';
 import { User } from '../../generated/prisma/client';
+import { ParamId } from '../decorators/param-id.decorator';
 
 @Controller('users')
 export class UserController {
@@ -43,10 +44,7 @@ export class UserController {
   }
 
   @Patch(':id')
-  async updatePatch(
-    @Body() body: UpdatePatchUserDto,
-    @Param('id', ParseIntPipe) id: number,
-  ) {
+  async updatePatch(@Body() body: UpdatePatchUserDto, @ParamId() id: number) {
     return this.userService.patch(id, body);
   }
 
