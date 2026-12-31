@@ -9,6 +9,7 @@ import { User } from '../../generated/prisma/client';
 import { AuthRegisterDto } from './dto/auth-register.dto';
 import { UserService } from '../user/user.service';
 import { JwtPayload } from '../implements/jwtPayload';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -50,11 +51,15 @@ export class AuthService {
     const user = await this.prisma.user.findFirst({
       where: {
         email,
-        password,
       },
     });
 
     if (!user) throw new UnauthorizedException('E-mail e/ou senha incorretos.');
+    const comparePassword = await bcrypt.compare(password, user.password);
+
+    if (!comparePassword) {
+      throw new UnauthorizedException('E-mail e/ou senha incorretos.');
+    }
 
     return this.createToken(user);
   }
