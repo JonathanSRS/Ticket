@@ -5,7 +5,7 @@ import { AppService } from './app.service';
 import { UserModule } from './user/user.modules';
 import { AuthModule } from './auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { seconds, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
@@ -14,7 +14,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
     }),
     // Config throttlers padrão
     ThrottlerModule.forRoot({
-      throttlers: [{ ttl: 60, limit: 10 }],
+      throttlers: [{ ttl: seconds(60), limit: 10 }],
     }),
     UserModule,
     AuthModule,
