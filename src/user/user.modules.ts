@@ -8,7 +8,7 @@ import { UserIdCheckMiddleware } from '../middlewares/user-id-check.middleware';
   imports: [PrismaModule],
   controllers: [UserController],
   providers: [UserService],
-  exports: [],
+  exports: [UserService],
 })
 export class UserModule {
   configure(consumer: MiddlewareConsumer) {
