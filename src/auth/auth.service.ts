@@ -8,6 +8,7 @@ import {
 import { User } from '../../generated/prisma/client';
 import { AuthRegisterDto } from './dto/auth-register.dto';
 import { UserService } from '../user/user.service';
+import { JwtPayload } from '../implements/jwtPayload';
 
 @Injectable()
 export class AuthService {
@@ -16,7 +17,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly userService: UserService,
   ) {}
-  async createToken(user: User) {
+  createToken(user: User) {
     return {
       accessToken: this.jwtService.sign(
         {
@@ -33,9 +34,9 @@ export class AuthService {
     };
   }
 
-  async checkToken(token: string) {
+  checkToken(token: string) {
     try {
-      const data = this.jwtService.verify<JSON>(token, {
+      const data = this.jwtService.verify<JwtPayload>(token, {
         audience: 'users',
         issuer: 'login',
       });
