@@ -6,6 +6,8 @@ import { UserModule } from './user/user.modules';
 import { AuthModule } from './auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
 import { seconds, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { MailerModule } from '@nestjs-modules/mailer';
+import { PugAdapter } from '@nestjs-modules/mailer/dist/adapters/pug.adapter';
 
 @Module({
   imports: [
@@ -15,6 +17,27 @@ import { seconds, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
     // Config throttlers padrão
     ThrottlerModule.forRoot({
       throttlers: [{ ttl: seconds(60), limit: 10 }],
+    }),
+    MailerModule.forRoot({
+      transport: {
+        host: process.env.HOST_SMTP,
+        port: 465,
+        secure: true,
+        auth: {
+          user: process.env.USER_SMTP,
+          pass: process.env.PASSWORD_SMTP,
+        },
+      },
+      defaults: {
+        from: '"No Reply" <noreply@example.com>',
+      },
+      template: {
+        dir: __dirname + '/templates',
+        adapter: new PugAdapter(),
+        options: {
+          strict: true,
+        },
+      },
     }),
     UserModule,
     AuthModule,

@@ -31,8 +31,8 @@ export class AuthController {
   }
 
   @Post('reset')
-  async reset(@Body() { password }: AuthResetDto) {
-    return this.authService.reset(password);
+  async reset(@Body() { password, token }: AuthResetDto) {
+    return this.authService.reset(password, token);
   }
 
   @UseGuards(AuthGuard)
